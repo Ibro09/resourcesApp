@@ -1,30 +1,48 @@
-// Fallback for using MaterialIcons on Android and web.
+// Universal icon component that works on iOS, Android and Web
 
-import MaterialIcons from '@expo/vector-icons/MaterialIcons';
-import { SymbolWeight, SymbolViewProps } from 'expo-symbols';
-import { ComponentProps } from 'react';
-import { OpaqueColorValue, type StyleProp, type TextStyle } from 'react-native';
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import { ComponentProps } from "react";
+import { OpaqueColorValue, StyleProp, TextStyle } from "react-native";
 
-type IconMapping = Record<SymbolViewProps['name'], ComponentProps<typeof MaterialIcons>['name']>;
+type IconMapping = Record<string, ComponentProps<typeof MaterialIcons>["name"]>;
+
+const MAPPING: IconMapping = {
+  // Home
+  "house.fill": "home",
+
+  // Send
+  "paperplane.fill": "send",
+
+  // Code
+  "chevron.left.forwardslash.chevron.right": "code",
+
+  // Chevron
+  "chevron.right": "chevron-right",
+  "chevron.left": "chevron-left",
+
+  // Menu / sidebar
+  "line.horizontal.3": "menu",
+  "xmark": "close",
+  "person.circle": "account-circle",
+  "books.vertical": "menu-book",
+  "gearshape": "settings",
+
+  // Tabs
+  "flame.fill": "local-fire-department",
+"computerchip.fill": "memory", // cross-platform safe literal computer  "atom": "science",
+  "leaf.fill": "eco",
+  "function": "functions",
+  "chart.bar.fill": "bar-chart",
+  "paintbrush.fill": "brush",
+   // ADD THESE
+  "bubble.right": "chat-bubble-outline",
+  "note.text": "description",
+    "doc.fill": "description",
+
+};
+
 type IconSymbolName = keyof typeof MAPPING;
 
-/**
- * Add your SF Symbols to Material Icons mappings here.
- * - see Material Icons in the [Icons Directory](https://icons.expo.fyi).
- * - see SF Symbols in the [SF Symbols](https://developer.apple.com/sf-symbols/) app.
- */
-const MAPPING = {
-  'house.fill': 'home',
-  'paperplane.fill': 'send',
-  'chevron.left.forwardslash.chevron.right': 'code',
-  'chevron.right': 'chevron-right',
-} as IconMapping;
-
-/**
- * An icon component that uses native SF Symbols on iOS, and Material Icons on Android and web.
- * This ensures a consistent look across platforms, and optimal resource usage.
- * Icon `name`s are based on SF Symbols and require manual mapping to Material Icons.
- */
 export function IconSymbol({
   name,
   size = 24,
@@ -35,7 +53,15 @@ export function IconSymbol({
   size?: number;
   color: string | OpaqueColorValue;
   style?: StyleProp<TextStyle>;
-  weight?: SymbolWeight;
 }) {
-  return <MaterialIcons color={color} size={size} name={MAPPING[name]} style={style} />;
+  const iconName = MAPPING[name] ?? "help-outline"; // fallback if missing
+
+  return (
+    <MaterialIcons
+      name={iconName}
+      size={size}
+      color={color}
+      style={style}
+    />
+  );
 }
